@@ -1,0 +1,39 @@
+q1 
+Node* createEmptyList() {
+    return NULL;     
+    // القائمة الدائرية الفارغة تمثل بأن يكون المؤشر last = NULL
+}
+int isEmpty(Node* last) {
+    return (last == NULL); 
+    // إذا كان last يساوي NULL فهذا يعني أن القائمة فارغة
+}
+q2
+Node* insertAtBeginning(Node* last, Product p) {
+
+    // إنشاء عقدة جديدة في الذاكرة
+    Node* newNode = (Node*) malloc(sizeof(Node));
+    newNode->Prod = p;  
+    // تخزين المنتج داخل العقدة الجديدة
+
+    if (last == NULL) {
+        // إذا كانت القائمة فارغة
+        last = newNode;   
+        // العقدة الجديدة تصبح هي آخر (وأول) عقدة
+
+        newNode->next = newNode;   
+        // لأنها قائمة دائرية، يجب أن تشير إلى نفسها
+
+    } else {
+        // إذا كانت القائمة غير فارغة
+
+        newNode->next = last->next;  
+        // أول عنصر في القائمة هو last->next
+        // اجعل العقدة الجديدة تشير إليه
+
+        last->next = newNode;        
+        // اربط آخر عنصر بالعقدة الجديدة (تضعها في البداية)
+    }
+
+    return last;  
+    // نرجع مؤشر النهاية (last) لأنه لم يتغير
+return last((*=== == = == === *))
